@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kihwan Lee | Product-minded Full-stack Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8fc;
+      --paper: #ffffff;
+      --ink: #102033;
+      --muted: #5f6f82;
+      --line: #d6e0eb;
+      --panel: #eef4fb;
+      --panel-strong: #dce9f7;
+      --accent: #1d4ed8;
+      --accent-2: #2563eb;
+      --accent-3: #075985;
+      --shadow: none;
+      --radius: 3px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.58;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .document {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      padding: 56px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(38px, 6vw, 74px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin-bottom: 28px;
+      color: #162a43;
+      font-size: 22px;
+      line-height: 1.38;
+      font-weight: 700;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .contact-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .identity {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .identity strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .identity span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #26384d;
+      font-size: 15px;
+    }
+
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-list span:first-child {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .hero-action.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid #c6d7ee;
+      border-radius: var(--radius);
+      background: #f7fbff;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 42px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(160px, 260px) 1fr;
+      gap: 36px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .summary-item {
+      min-height: 150px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .summary-item:last-child {
+      border-right: 0;
+    }
+
+    .summary-item b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .summary-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .screen-board {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .screen-board.wide {
+      grid-column: span 2;
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .screen-top h3 {
+      margin-bottom: 5px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .screen-top p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .screen-tag {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: var(--radius);
+      background: #eaf2ff;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .screen-media {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      background: #f4f8fc;
+    }
+
+    .screen-media.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .screen-media.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .screen-shot {
+      overflow: hidden;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    .screen-note {
+      padding: 0 20px 18px;
+      color: #273b52;
+      font-size: 13px;
+    }
+
+    .screen-note b {
+      color: var(--accent);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .feature p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature dl {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 7px 12px;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .feature dt {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .feature dd {
+      margin: 0;
+      color: #273b52;
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 10px;
+    }
+
+    .arch-column {
+      display: grid;
+      gap: 12px;
+    }
+
+    .arch-node {
+      min-height: 86px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .arch-node.primary {
+      display: grid;
+      align-content: center;
+      min-height: 282px;
+      border-color: #9fc0ee;
+      background: #eaf2ff;
+      text-align: center;
+    }
+
+    .arch-node b {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+
+    .arch-node span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .case-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .case {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .case-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      padding-right: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .case-label span {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .case-label h3 {
+      margin: 10px 0;
+      font-size: 24px;
+      line-height: 1.12;
+    }
+
+    .case-label p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .case-step {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .case-step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .case-step p {
+      margin: 0;
+      color: #273b52;
+      font-size: 13px;
+    }
+
+    .stack-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stack-box {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .stack-box h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .stack-box ul,
+    .working ul,
+    .ux-list {
+      margin: 0;
+      padding-left: 19px;
+      color: #273b52;
+      font-size: 14px;
+    }
+
+    .stack-box li + li,
+    .working li + li,
+    .ux-list li + li {
+      margin-top: 6px;
+    }
+
+    .ux-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ux-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .ux-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .working {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .quote {
+      padding: 24px;
+      border-left: 5px solid var(--accent);
+      background: var(--panel);
+      color: #162a43;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 56px;
+      background: #102033;
+      color: #f8fbff;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(248, 251, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .footer strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .section-heading,
+      .case,
+      .working {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid,
+      .screen-grid,
+      .feature-list,
+      .stack-layout,
+      .ux-layout {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-board.wide {
+        grid-column: span 2;
+      }
+
+      .architecture {
+        grid-template-columns: 1fr;
+      }
+
+      .case-label {
+        min-height: auto;
+        padding-right: 0;
+        padding-bottom: 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-body {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 14px;
+      }
+
+      .document {
+        border-radius: var(--radius);
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding: 28px 22px;
+      }
+
+      .summary-grid,
+      .screen-grid,
+      .screen-media.two,
+      .screen-media.three,
+      .feature-list,
+      .stack-layout,
+      .ux-layout,
+      .case-body {
+        grid-template-columns: 1fr;
+      }
+
+      .screen-board.wide {
+        grid-column: span 1;
+      }
+
+      .summary-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .summary-item:last-child {
+        border-bottom: 0;
+      }
+
+      .contact-list li,
+      .footer {
+        flex-direction: column;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .document {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding: 22px 0;
+      }
+
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 17px;
+      }
+
+      .section {
+        page-break-inside: avoid;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .feature-list,
+      .screen-grid,
+      .stack-layout {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-media.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-media.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .screen-shot {
+        min-height: 120px;
+      }
+
+      .screen-shot img {
+        max-height: 260px;
+      }
+
+      .ux-layout {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .case {
+        grid-template-columns: 180px 1fr;
+      }
+
+      .case-body {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .architecture {
+        grid-template-columns: 1fr 1.2fr 1fr;
+      }
+
+      .contact-card,
+      .feature,
+      .case,
+      .screen-board,
+      .stack-box,
+      .ux-card,
+      .arch-node,
+      .summary-item {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="document">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Product-minded Full-stack Developer</p>
+          <h1>Kihwan Lee</h1>
+          <p class="subtitle">Product-minded full-stack developer building reservation, payment, CRM, and on-site POS systems as one coherent product.</p>
+          <p class="lead">Busan-based full-stack developer with over 10 years of experience building responsive, user-friendly web products with modern technologies like React, Node.js, Django, and cloud platforms. Interests span web development, game development, artificial intelligence, and robotics, with a strength in rapid prototyping that turns ideas into concrete proof of concept quickly.</p>
+          <div class="chips" aria-label="Core skills">
+            <span class="chip">Django / DRF</span>
+            <span class="chip">React / TypeScript</span>
+            <span class="chip">Expo POS</span>
+            <span class="chip">Payment Flow</span>
+            <span class="chip">CRM Operations</span>
+            <span class="chip">GCP</span>
+          </div>
+          <div class="hero-actions" aria-label="Portfolio links">
+            <a class="hero-action primary" href="portfolio-en.pdf">Download PDF</a>
+            <a class="hero-action" href="https://github.com/kifhan">GitHub</a>
+            <a class="hero-action" href="mailto:kifhan@gmail.com">Email</a>
+            <a class="hero-action" href="index.html">한국어</a>
+          </div>
+        </div>
+        <aside class="contact-card" aria-label="Contact">
+          <div>
+            <div class="identity">
+              <div class="mark">KH</div>
+              <div>
+                <strong>Kihwan Lee</strong>
+                <span>Full-stack Developer</span>
+              </div>
+            </div>
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:kifhan@gmail.com">kifhan@gmail.com</a></li>
+              <li><span>GitHub</span><a href="https://github.com/kifhan">github.com/kifhan</a></li>
+              <li><span>Focus</span><span>Product systems</span></li>
+            </ul>
+          </div>
+          <p class="lead">Focused on product systems that connect backend contracts, customer-facing web, operator CRM, field POS, and cloud operations.</p>
+        </aside>
+      </header>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Summary</p>
+          <div>
+            <h2>Connecting customer, operator, and field workflows through one product state</h2>
+            <p>The core is not the number of screens. It is a structure where different product surfaces consistently share the same order, reservation, payment, permission, and site-scoped business state.</p>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <b>Customer Web</b>
+            <strong>Purchase and Reservation</strong>
+            <p>Customers can browse products, pay, reserve, and review purchase history in one connected flow.</p>
+          </div>
+          <div class="summary-item">
+            <b>CRM</b>
+            <strong>Operations Management</strong>
+            <p>Operators can handle reservations, orders, payment errors, statistics, and site-scoped permissions quickly.</p>
+          </div>
+          <div class="summary-item">
+            <b>POS</b>
+            <strong>On-site Sales</strong>
+            <p>On-site payments, order state, terminal settings, and recovery flows are designed for tablet and web operation.</p>
+          </div>
+          <div class="summary-item">
+            <b>Operations</b>
+            <strong>Verification and Operations</strong>
+            <p>Operational risk is managed through GCP, Cloud SQL, Storage, deployment scripts, and durable work records.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Screens</p>
+          <div>
+            <h2>Product scope through real service screens</h2>
+            <p>Customer reservation, CRM operations, and field POS screens are connected within the same product flow. Screenshots are based on staging screens, with sensitive account and reservation information masked.</p>
+          </div>
+        </div>
+        <div class="screen-grid">
+          <article class="screen-board wide">
+            <div class="screen-top">
+              <div>
+                <h3>CRM operations board: dashboard and store settings</h3>
+                <p>Operators can review operating status and manage branch landing/store information in the same back office.</p>
+              </div>
+              <span class="screen-tag">CRM Board 1</span>
+            </div>
+            <div class="screen-media two">
+              <div class="screen-shot"><img src="assets/screens/crm-dashboard-masked.jpg" alt="CRM dashboard screen with masked metrics"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-site-settings-masked.jpg" alt="CRM site settings screen with masked fields"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> Sales, visits, reservation metrics, and store landing settings stay connected so operators can quickly check daily operating status.</div>
+          </article>
+
+          <article class="screen-board wide">
+            <div class="screen-top">
+              <div>
+                <h3>CRM reservation board: products, calendar, reservation list</h3>
+                <p>Reservation products, daily status, and reservation handling lists are connected as one operating flow.</p>
+              </div>
+              <span class="screen-tag">CRM Board 2</span>
+            </div>
+            <div class="screen-media three">
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-products.jpg" alt="CRM reservation product management screen"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-calendar-masked.jpg" alt="CRM reservation calendar screen"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-list-masked.jpg" alt="CRM reservation list screen with masked customer fields"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> Customer-selected products and operator-managed reservation states move on the same API contract.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>Customer web: reservation detail</h3>
+                <p>Date, seat, details, and reservation CTA are connected in one conversion-oriented screen.</p>
+              </div>
+              <span class="screen-tag">Web</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/web-reservation-detail.jpg" alt="Customer reservation detail page"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> Customer selection UI and back-office product/seat rules share the same reservation standard.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>Customer web: my page</h3>
+                <p>A self-service screen where customers can review reservation, ticket, order, and coupon status.</p>
+              </div>
+              <span class="screen-tag">Web</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/web-my-page-masked.jpg" alt="Customer my-page with masked account information"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> Post-payment state and customer-owned assets are summarized in product language customers can understand.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>POS: cashier sales screen</h3>
+                <p>Table/pickup selection, menu selection, cart, and terminal payment request are connected in one flow.</p>
+              </div>
+              <span class="screen-tag">POS</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/pos-cashier.jpg" alt="POS cashier sales screen"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> The sales flow is separated by task units so field staff can operate quickly.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>POS: table management</h3>
+                <p>Field tables and order context are managed so online reservations and on-site sales share the same operating model.</p>
+              </div>
+              <span class="screen-tag">POS</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/pos-table-management.jpg" alt="POS table management screen"></div>
+            </div>
+            <div class="screen-note"><b>Product value</b> The POS experience captures store operations beyond a simple payment screen.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Capabilities</p>
+          <div>
+            <h2>Core product capabilities</h2>
+            <p>Feature boundaries and data contracts are aligned so customers, operators, and field staff can work from the same service state.</p>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature">
+            <h3>Reservation/order/payment state flow</h3>
+            <p>The backend contract keeps customer web, CRM, and POS aligned around the same order state.</p>
+            <dl>
+              <dt>Tech base</dt><dd>Django/DRF API, state transition rules, payment-provider response normalization</dd>
+              <dt>Product effect</dt><dd>Payment success, failure, and exception handling connect to customer flow and operational response</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>CRM operations workflow</h3>
+            <p>Dense screens support repeated operator work such as reservation changes, payment errors, and statistics checks.</p>
+            <dl>
+              <dt>Tech base</dt><dd>React, Vite, server pagination, bulk actions, CSV export</dd>
+              <dt>Product effect</dt><dd>Task-oriented operations UI that reduces repeated handling cost</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>Site-scoped permission model</h3>
+            <p>Operational permissions are interpreted by site role and action-level policy, not only global admin status.</p>
+            <dl>
+              <dt>Tech base</dt><dd>Django permission gate, site-scoped permission helper, targeted tests</dd>
+              <dt>Product effect</dt><dd>A permission contract that balances security and operational convenience</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>On-site POS sales flow</h3>
+            <p>Field staff need fast product selection, pending-payment locks, and recoverable order state.</p>
+            <dl>
+              <dt>Tech base</dt><dd>Expo Router, React Native, React Query, local device context</dd>
+              <dt>Product effect</dt><dd>Field touch flow and payment stability stay inside the same UX</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>Customer my page and purchase history</h3>
+            <p>Customers need accurate site-scoped purchase history, reservation information, coupon, and ticket status.</p>
+            <dl>
+              <dt>Tech base</dt><dd>React customer web, summary endpoint, shared modal contract</dd>
+              <dt>Product effect</dt><dd>Front-end screens and backend aggregation rules stay aligned</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>Operating cost and media management</h3>
+            <p>Operating cost is not outside the product. It is part of keeping service quality sustainable.</p>
+            <dl>
+              <dt>Tech base</dt><dd>GCP Storage/CDN checks, signed URL separation, dry-run based processing scripts</dd>
+              <dt>Product effect</dt><dd>Operational standards that consider cost, security, and visibility together</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Architecture</p>
+          <div>
+            <h2>Service architecture</h2>
+            <p>The center is the Django API contract. Each client has a different purpose, but they share the same data state and operating rules.</p>
+          </div>
+        </div>
+        <div class="architecture" aria-label="Service architecture diagram">
+          <div class="arch-column">
+            <div class="arch-node"><b>Customer Web</b><span>React, TypeScript, Vite, TossPayments SDK</span></div>
+            <div class="arch-node"><b>CRM</b><span>React, server pagination, bulk operations, exports</span></div>
+            <div class="arch-node"><b>Expo POS</b><span>React Native, Expo Router, terminal/device context</span></div>
+          </div>
+          <div class="arch-node primary">
+            <b>Django / DRF API</b>
+            <span>Order, Reservation, Payment, Permission, Product, Site Scope</span>
+          </div>
+          <div class="arch-column">
+            <div class="arch-node"><b>PostgreSQL / PostGIS</b><span>Core transactional data and geo-enabled product/site data</span></div>
+            <div class="arch-node"><b>Payment Provider</b><span>Payment approval, cancel, manual refund support path</span></div>
+            <div class="arch-node"><b>GCP Operations</b><span>Cloud SQL, Storage, deployment scripts, billing/export checks</span></div>
+          </div>
+        </div>
+        <p class="flow-note">Customer, operator, and cashier experiences are separated at the UI layer but converge on the same backend contract and operational evidence.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Case Studies</p>
+          <div>
+            <h2>Representative project deep dives</h2>
+            <p>These cases show product-minded development from problem definition to contract design, verification, and operational rollout.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 01</span>
+                <h3>Reservation operations flow</h3>
+              </div>
+              <p>CRM, reservation product, calendar</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>Problem</b><p>When customer-facing reservation products and operator reservation lists/calendars drift, field operations become unstable.</p></div>
+              <div class="case-step"><b>Constraint</b><p>Product exposure, seat/date inventory, reservation status, cancellation, and entry handling happen across different screens.</p></div>
+              <div class="case-step"><b>Approach</b><p>Reservation products, calendar, and reservation lists are connected through the same Django API contract and site scope.</p></div>
+              <div class="case-step"><b>Effect</b><p>A CRM structure where product management, daily operations, and individual reservation handling stay in one flow.</p></div>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 02</span>
+                <h3>Connecting store settings to customer screens</h3>
+              </div>
+              <p>Site settings, customer web, product detail</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>Problem</b><p>Store information edited by operators must be reflected consistently in customer landing and reservation detail screens.</p></div>
+              <div class="case-step"><b>Constraint</b><p>Brand information, product description, dates, seats, and CTA can appear separated between operator and customer surfaces.</p></div>
+              <div class="case-step"><b>Approach</b><p>Site settings, product detail, seat selection, and my-page summary are connected through the same site-aware data flow.</p></div>
+              <div class="case-step"><b>Effect</b><p>A product structure where CRM setting changes carry through to customer experience.</p></div>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 03</span>
+                <h3>Standalone POS field workflow</h3>
+              </div>
+              <p>Expo POS, cashier workflow</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>Problem</b><p>Field sales need fast selection, payment locks, and recovery after failure more than screen switching.</p></div>
+              <div class="case-step"><b>Constraint</b><p>Terminal settings, site selection, order state, and pending-payment state must not drift during use.</p></div>
+              <div class="case-step"><b>Approach</b><p>Login-time site context, device-local settings, and cart/payment state machine are separated.</p></div>
+              <div class="case-step"><b>Effect</b><p>Field operation flow becomes simpler on tablet and web, with better state recovery potential.</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Technical Stack</p>
+          <div>
+            <h2>Technical stack and selection criteria</h2>
+            <p>The stack is selected around product flow, operational stability, and verifiability.</p>
+          </div>
+        </div>
+        <div class="stack-layout">
+          <div class="stack-box">
+            <h3>Backend / API</h3>
+            <ul>
+              <li>Django 5, Django REST Framework, Simple JWT</li>
+              <li>PostgreSQL/PostGIS, Redis, Celery</li>
+              <li>API documentation with drf-spectacular and drf-yasg</li>
+              <li>Payment helper, permission gate, site-scoped business rules</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Frontend / CRM / Web</h3>
+            <ul>
+              <li>React 19, TypeScript, Vite, pnpm</li>
+              <li>TanStack Query, Zustand, React Router</li>
+              <li>Radix UI, Headless UI, Tailwind CSS, Bootstrap migration surface</li>
+              <li>Server pagination, modal contract, toast/dialog UX, export flows</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Mobile / POS</h3>
+            <ul>
+              <li>Expo 55, React Native 0.83, Expo Router</li>
+              <li>React Query, Secure Store, SVG/QR flows</li>
+              <li>Device-local settings, terminal identity, payment state locks</li>
+              <li>Android/Web shared cashier interaction model</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Infra / Verification</h3>
+            <ul>
+              <li>GCP, Cloud SQL, Cloud Storage, deployment scripts</li>
+              <li>Targeted Django tests, Vitest, TypeScript checks</li>
+              <li>Billing export and resource state validation</li>
+              <li>Progress docs and task snapshots for operational continuity</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">UI / UX</p>
+          <div>
+            <h2>UX principles by user type</h2>
+            <p>Customers, operators, and field staff use the same product, but their speed requirements and error tolerance differ.</p>
+          </div>
+        </div>
+        <div class="ux-layout">
+          <div class="ux-card">
+            <h3>Customer Web</h3>
+            <ul class="ux-list">
+              <li>Keep purchase and reservation flows short and clear</li>
+              <li>Show pre/post-payment state and cancellation/refund information in product language</li>
+              <li>Keep site-scoped summary and purchase history aligned in my page</li>
+            </ul>
+          </div>
+          <div class="ux-card">
+            <h3>CRM</h3>
+            <ul class="ux-list">
+              <li>Dense tables and bulk actions for repeated operations work</li>
+              <li>Express permission failures, payment exceptions, and statistics rules in operator-friendly states</li>
+              <li>Connect filters, exports, and status changes by task unit</li>
+            </ul>
+          </div>
+          <div class="ux-card">
+            <h3>POS</h3>
+            <ul class="ux-list">
+              <li>Large touch targets and fast product selection for field use</li>
+              <li>Prevent state damage with movement/edit locks during pending payment</li>
+              <li>Handle failed-order recovery and terminal settings inside the work flow</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Working Style</p>
+          <div>
+            <h2>Working style</h2>
+            <p>Reproduction, contract checks, small verification, and documentation sync are treated as part of development.</p>
+          </div>
+        </div>
+        <div class="working">
+          <div class="quote">"I verify the failure path and contract first, then improve product quality in the smallest safe unit."</div>
+          <ul>
+            <li>Read the codebase and existing contracts first to narrow the change scope.</li>
+            <li>Align shared state meaning across backend, customer web, CRM, and POS.</li>
+            <li>Trace real callers, endpoints, and permission gates for high-risk payment, permission, and reservation flows.</li>
+            <li>Run targeted tests and manual verification based on change risk.</li>
+            <li>Record progress and follow-up work so the next operator can continue safely.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <strong>Kihwan Lee</strong>
+          <p>Product-minded Full-stack Developer</p>
+        </div>
+        <div>
+          <p><a href="mailto:kifhan@gmail.com">kifhan@gmail.com</a></p>
+          <p><a href="https://github.com/kifhan">https://github.com/kifhan</a></p>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
