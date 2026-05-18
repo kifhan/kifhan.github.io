@@ -416,6 +416,57 @@
       color: var(--accent);
     }
 
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .project-image {
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--line);
+      background: #f4f8fc;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .project-body {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+    }
+
+    .project-body h3 {
+      margin-bottom: 0;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .project-body p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
     .feature-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -675,6 +726,7 @@
 
       .summary-grid,
       .screen-grid,
+      .project-grid,
       .feature-list,
       .stack-layout,
       .ux-layout {
@@ -721,6 +773,7 @@
       .screen-grid,
       .screen-media.two,
       .screen-media.three,
+      .project-grid,
       .feature-list,
       .stack-layout,
       .ux-layout,
@@ -802,6 +855,7 @@
 
       .feature-list,
       .screen-grid,
+      .project-grid,
       .stack-layout {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -842,6 +896,7 @@
       .feature,
       .case,
       .screen-board,
+      .project-card,
       .stack-box,
       .ux-card,
       .arch-node,
@@ -1031,6 +1086,50 @@
               <div class="screen-shot"><img src="assets/screens/pos-table-management.jpg" alt="POS table management screen"></div>
             </div>
             <div class="screen-note"><b>Product value</b> The POS experience captures store operations beyond a simple payment screen.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Built Projects</p>
+          <div>
+            <h2>Prototypes and services I built</h2>
+            <p>Web services built to quickly validate product hypotheses or demonstrate real user flows.</p>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <a class="project-image" href="https://moyo-travel-platform.vercel.app/">
+              <img src="assets/projects/moyo-travel.png" alt="Moyo Travel agency prototype screenshot">
+            </a>
+            <div class="project-body">
+              <h3>Moyo Travel</h3>
+              <p>A travel agency prototype for validating luxury travel landing, tour discovery, and inquiry flows. The interface centers on large visuals and package-style travel information structure.</p>
+              <a class="project-link" href="https://moyo-travel-platform.vercel.app/">View site</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image" href="https://tikatnext.intpcat.net/">
+              <img src="assets/projects/tikat-korean.png" alt="tikat Korean learning platform screenshot">
+            </a>
+            <div class="project-body">
+              <h3>tikat</h3>
+              <p>A Korean learning platform centered on a two-week challenge and free demo entry. It includes learning conversion CTAs, language selection, and login flow.</p>
+              <a class="project-link" href="https://tikatnext.intpcat.net/">View site</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image" href="https://branding.aling.co.kr/">
+              <img src="assets/projects/aling-branding.png" alt="Aling small-business influencer matching platform screenshot">
+            </a>
+            <div class="project-body">
+              <h3>Aling</h3>
+              <p>A branding and download landing page for a small-business and influencer matching platform. It highlights app positioning, store CTAs, and mobile screen previews.</p>
+              <a class="project-link" href="https://branding.aling.co.kr/">View site</a>
+            </div>
           </article>
         </div>
       </section>
