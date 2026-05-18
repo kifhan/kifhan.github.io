@@ -208,6 +208,34 @@
       color: #ffffff;
     }
 
+    .language-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .language-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .language-button.active {
+      border-color: var(--accent);
+      background: #eaf2ff;
+      color: var(--accent);
+    }
+
     .chip {
       display: inline-flex;
       align-items: center;
@@ -821,6 +849,10 @@
         break-inside: avoid;
       }
 
+      .language-bar {
+        display: none;
+      }
+
       a {
         color: inherit;
       }
@@ -830,6 +862,10 @@
 <body>
   <main class="page">
     <article class="document">
+      <nav class="language-bar" aria-label="Language selection">
+        <a class="language-button" href="index.html">한국어</a>
+        <a class="language-button active" href="en.html" aria-current="page">English</a>
+      </nav>
       <header class="hero">
         <div>
           <p class="eyebrow">Product-minded Full-stack Developer</p>
@@ -848,7 +884,6 @@
             <a class="hero-action primary" href="portfolio-en.pdf">Download PDF</a>
             <a class="hero-action" href="https://github.com/kifhan">GitHub</a>
             <a class="hero-action" href="mailto:kifhan@gmail.com">Email</a>
-            <a class="hero-action" href="index.html">한국어</a>
           </div>
         </div>
         <aside class="contact-card" aria-label="Contact">
