@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이기환 | Product-minded Full-stack Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8fc;
+      --paper: #ffffff;
+      --ink: #102033;
+      --muted: #5f6f82;
+      --line: #d6e0eb;
+      --panel: #eef4fb;
+      --panel-strong: #dce9f7;
+      --accent: #1d4ed8;
+      --accent-2: #2563eb;
+      --accent-3: #075985;
+      --shadow: none;
+      --radius: 3px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.58;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .document {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      padding: 56px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(38px, 6vw, 74px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin-bottom: 28px;
+      color: #162a43;
+      font-size: 22px;
+      line-height: 1.38;
+      font-weight: 700;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .contact-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .identity {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .identity strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .identity span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #26384d;
+      font-size: 15px;
+    }
+
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-list span:first-child {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .hero-action.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid #c6d7ee;
+      border-radius: var(--radius);
+      background: #f7fbff;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 42px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(160px, 260px) 1fr;
+      gap: 36px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .summary-item {
+      min-height: 150px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .summary-item:last-child {
+      border-right: 0;
+    }
+
+    .summary-item b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .summary-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .screen-board {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .screen-board.wide {
+      grid-column: span 2;
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .screen-top h3 {
+      margin-bottom: 5px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .screen-top p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .screen-tag {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: var(--radius);
+      background: #eaf2ff;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .screen-media {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      background: #f4f8fc;
+    }
+
+    .screen-media.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .screen-media.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .screen-shot {
+      overflow: hidden;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .screen-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    .screen-note {
+      padding: 0 20px 18px;
+      color: #273b52;
+      font-size: 13px;
+    }
+
+    .screen-note b {
+      color: var(--accent);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .feature p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature dl {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 7px 12px;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .feature dt {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .feature dd {
+      margin: 0;
+      color: #273b52;
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 10px;
+    }
+
+    .arch-column {
+      display: grid;
+      gap: 12px;
+    }
+
+    .arch-node {
+      min-height: 86px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .arch-node.primary {
+      display: grid;
+      align-content: center;
+      min-height: 282px;
+      border-color: #9fc0ee;
+      background: #eaf2ff;
+      text-align: center;
+    }
+
+    .arch-node b {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+
+    .arch-node span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .case-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .case {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .case-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      padding-right: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .case-label span {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .case-label h3 {
+      margin: 10px 0;
+      font-size: 24px;
+      line-height: 1.12;
+    }
+
+    .case-label p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .case-step {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .case-step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .case-step p {
+      margin: 0;
+      color: #273b52;
+      font-size: 13px;
+    }
+
+    .stack-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stack-box {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .stack-box h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .stack-box ul,
+    .working ul,
+    .ux-list {
+      margin: 0;
+      padding-left: 19px;
+      color: #273b52;
+      font-size: 14px;
+    }
+
+    .stack-box li + li,
+    .working li + li,
+    .ux-list li + li {
+      margin-top: 6px;
+    }
+
+    .ux-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ux-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .ux-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .working {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .quote {
+      padding: 24px;
+      border-left: 5px solid var(--accent);
+      background: var(--panel);
+      color: #162a43;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 56px;
+      background: #102033;
+      color: #f8fbff;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(248, 251, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .footer strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .section-heading,
+      .case,
+      .working {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid,
+      .screen-grid,
+      .feature-list,
+      .stack-layout,
+      .ux-layout {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-board.wide {
+        grid-column: span 2;
+      }
+
+      .architecture {
+        grid-template-columns: 1fr;
+      }
+
+      .case-label {
+        min-height: auto;
+        padding-right: 0;
+        padding-bottom: 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-body {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 14px;
+      }
+
+      .document {
+        border-radius: var(--radius);
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding: 28px 22px;
+      }
+
+      .summary-grid,
+      .screen-grid,
+      .screen-media.two,
+      .screen-media.three,
+      .feature-list,
+      .stack-layout,
+      .ux-layout,
+      .case-body {
+        grid-template-columns: 1fr;
+      }
+
+      .screen-board.wide {
+        grid-column: span 1;
+      }
+
+      .summary-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .summary-item:last-child {
+        border-bottom: 0;
+      }
+
+      .contact-list li,
+      .footer {
+        flex-direction: column;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .document {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding: 22px 0;
+      }
+
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 17px;
+      }
+
+      .section {
+        page-break-inside: avoid;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .feature-list,
+      .screen-grid,
+      .stack-layout {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-media.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .screen-media.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .screen-shot {
+        min-height: 120px;
+      }
+
+      .screen-shot img {
+        max-height: 260px;
+      }
+
+      .ux-layout {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .case {
+        grid-template-columns: 180px 1fr;
+      }
+
+      .case-body {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .architecture {
+        grid-template-columns: 1fr 1.2fr 1fr;
+      }
+
+      .contact-card,
+      .feature,
+      .case,
+      .screen-board,
+      .stack-box,
+      .ux-card,
+      .arch-node,
+      .summary-item {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="document">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Product-minded Full-stack Developer</p>
+          <h1>이기환</h1>
+          <p class="subtitle">예약, 결제, CRM, 현장 POS가 맞물리는 제품 흐름을 운영 가능한 시스템으로 연결합니다.</p>
+          <p class="lead">Django API, React 기반 운영/고객 웹, Expo POS 앱, GCP 운영 환경을 한 제품의 계약으로 연결해 실제 비즈니스 흐름을 끝까지 다룹니다. 장애 대응, 권한 모델, 결제 예외, 운영자 UX, 검증 가능한 릴리즈를 제품 품질의 일부로 봅니다.</p>
+          <div class="chips" aria-label="Core skills">
+            <span class="chip">Django / DRF</span>
+            <span class="chip">React / TypeScript</span>
+            <span class="chip">Expo POS</span>
+            <span class="chip">Payment Flow</span>
+            <span class="chip">CRM Operations</span>
+            <span class="chip">GCP</span>
+          </div>
+          <div class="hero-actions" aria-label="Portfolio links">
+            <a class="hero-action primary" href="portfolio.pdf">Download PDF</a>
+            <a class="hero-action" href="https://github.com/kifhan">GitHub</a>
+            <a class="hero-action" href="mailto:kifhan@gmail.com">Email</a>
+          </div>
+        </div>
+        <aside class="contact-card" aria-label="Contact">
+          <div>
+            <div class="identity">
+              <div class="mark">KH</div>
+              <div>
+                <strong>이기환</strong>
+                <span>Full-stack Developer</span>
+              </div>
+            </div>
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:kifhan@gmail.com">kifhan@gmail.com</a></li>
+              <li><span>GitHub</span><a href="https://github.com/kifhan">github.com/kifhan</a></li>
+              <li><span>Focus</span><span>Product systems</span></li>
+            </ul>
+          </div>
+          <p class="lead">문제 정의, API 계약, UI 흐름, 운영 검증을 같은 맥락에서 이어 붙이는 개발을 지향합니다.</p>
+        </aside>
+      </header>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Summary</p>
+          <div>
+            <h2>티켓 비즈니스의 고객, 운영자, 현장 흐름을 하나의 제품으로 연결</h2>
+            <p>핵심은 화면의 개수가 아니라 서로 다른 사용자가 같은 주문/예약/결제 상태를 일관되게 다루는 제품 구조입니다.</p>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <b>Customer Web</b>
+            <strong>구매와 예약</strong>
+            <p>고객이 상품을 탐색하고 결제, 예약, 구매 내역 확인까지 이어가는 흐름을 제공합니다.</p>
+          </div>
+          <div class="summary-item">
+            <b>CRM</b>
+            <strong>운영 관리</strong>
+            <p>예약, 주문, 결제 오류, 통계, 사이트별 권한을 운영자가 빠르게 처리할 수 있게 구성합니다.</p>
+          </div>
+          <div class="summary-item">
+            <b>POS</b>
+            <strong>현장 판매</strong>
+            <p>현장 결제, 주문 상태, 단말 설정, 빠른 복구 흐름을 태블릿/웹 UX에 맞춰 설계합니다.</p>
+          </div>
+          <div class="summary-item">
+            <b>Operations</b>
+            <strong>검증과 운영</strong>
+            <p>GCP, Cloud SQL, Storage, 배포 스크립트, 작업 문서를 통해 운영 리스크를 관리합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Screens</p>
+          <div>
+            <h2>실제 서비스 화면으로 보는 제품 범위</h2>
+            <p>고객 예약 화면, CRM 운영 화면, 현장 POS 화면이 같은 제품 흐름 안에서 이어집니다. 캡처는 staging 화면 기반이며 민감한 계정/예약 정보는 마스킹했습니다.</p>
+          </div>
+        </div>
+        <div class="screen-grid">
+          <article class="screen-board wide">
+            <div class="screen-top">
+              <div>
+                <h3>CRM 운영 보드: 대시보드와 매장 설정</h3>
+                <p>운영 현황을 확인하고, 지점 랜딩/매장 정보를 같은 백오피스에서 관리합니다.</p>
+              </div>
+              <span class="screen-tag">CRM Board 1</span>
+            </div>
+            <div class="screen-media two">
+              <div class="screen-shot"><img src="assets/screens/crm-dashboard-masked.jpg" alt="CRM dashboard screen with masked metrics"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-site-settings-masked.jpg" alt="CRM site settings screen with masked fields"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 매출/방문/예약 지표와 매장 랜딩 설정이 분리되지 않아 운영자가 매일 필요한 상태를 빠르게 확인합니다.</div>
+          </article>
+
+          <article class="screen-board wide">
+            <div class="screen-top">
+              <div>
+                <h3>CRM 예약 운영 보드: 상품, 캘린더, 예약 목록</h3>
+                <p>예약 상품 구성, 일자별 현황, 예약 처리 목록이 하나의 운영 플로우로 이어집니다.</p>
+              </div>
+              <span class="screen-tag">CRM Board 2</span>
+            </div>
+            <div class="screen-media three">
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-products.jpg" alt="CRM reservation product management screen"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-calendar-masked.jpg" alt="CRM reservation calendar screen"></div>
+              <div class="screen-shot"><img src="assets/screens/crm-reservation-list-masked.jpg" alt="CRM reservation list screen with masked customer fields"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 고객이 선택하는 상품과 운영자가 처리하는 예약 상태가 같은 API 계약 위에서 움직입니다.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>고객 웹: 예약 상세</h3>
+                <p>날짜, 좌석, 상세 정보, 예약 CTA가 한 화면에서 이어지는 구매 전환 화면입니다.</p>
+              </div>
+              <span class="screen-tag">Web</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/web-reservation-detail.jpg" alt="Customer reservation detail page"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 고객 선택 UI와 백오피스 상품/좌석 운영 기준이 같은 예약 기준을 공유합니다.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>고객 웹: 마이페이지</h3>
+                <p>예약, 티켓, 오더, 쿠폰 상태를 고객이 직접 확인하는 self-service 화면입니다.</p>
+              </div>
+              <span class="screen-tag">Web</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/web-my-page-masked.jpg" alt="Customer my-page with masked account information"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 결제 이후 상태와 고객 보유 내역이 고객이 이해할 수 있는 제품 언어로 정리됩니다.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>POS: 캐셔 판매 화면</h3>
+                <p>테이블/픽업 선택, 메뉴 선택, 장바구니, 단말 결제 요청이 한 흐름으로 연결됩니다.</p>
+              </div>
+              <span class="screen-tag">POS</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/pos-cashier.jpg" alt="POS cashier sales screen"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 현장 직원의 빠른 조작을 위해 판매 흐름이 업무 단위로 나뉩니다.</div>
+          </article>
+
+          <article class="screen-board">
+            <div class="screen-top">
+              <div>
+                <h3>POS: 테이블 관리</h3>
+                <p>현장 테이블과 주문 컨텍스트를 관리해 온라인 예약/현장 판매를 같은 운영 모델로 봅니다.</p>
+              </div>
+              <span class="screen-tag">POS</span>
+            </div>
+            <div class="screen-media">
+              <div class="screen-shot"><img src="assets/screens/pos-table-management.jpg" alt="POS table management screen"></div>
+            </div>
+            <div class="screen-note"><b>제품 가치</b> 단순 결제 화면을 넘어 매장 운영 구조를 담는 POS 경험입니다.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Product Capabilities</p>
+          <div>
+            <h2>주요 제품 역량</h2>
+            <p>고객, 운영자, 현장 직원이 같은 서비스 상태를 다룰 수 있도록 기능 경계와 데이터 계약을 맞춥니다.</p>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature">
+            <h3>예약/주문/결제 상태 흐름</h3>
+            <p>고객 웹, CRM, POS가 같은 주문 상태를 해석하도록 백엔드 계약을 중심에 둡니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>Django/DRF API, 상태 전이 규칙, 결제사 응답 정규화</dd>
+              <dt>제품 효과</dt><dd>결제 성공/실패/예외 처리가 고객 흐름과 운영 대응으로 이어짐</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>CRM 운영 워크플로우</h3>
+            <p>운영자가 반복적으로 처리하는 예약 변경, 결제 오류, 통계 확인을 밀도 높은 화면으로 제공합니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>React, Vite, 서버 페이지네이션, bulk action, CSV export</dd>
+              <dt>제품 효과</dt><dd>반복 처리 비용을 줄이는 업무 중심 운영 UI</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>사이트 스코프 권한 모델</h3>
+            <p>운영 권한을 전역 관리자 여부만으로 판단하지 않고 사이트 단위 역할과 액션 단위 정책으로 해석합니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>Django permission gate, site-scoped permission helper, targeted tests</dd>
+              <dt>제품 효과</dt><dd>보안과 운영 편의성을 동시에 고려한 권한 계약</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>현장 POS 판매 흐름</h3>
+            <p>현장 판매자는 빠른 상품 선택, 결제 대기 잠금, 복구 가능한 주문 상태가 필요합니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>Expo Router, React Native, React Query, local device context</dd>
+              <dt>제품 효과</dt><dd>현장 터치 흐름과 결제 안정성이 같은 UX 안에서 유지됨</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>고객 마이페이지와 구매 내역</h3>
+            <p>고객은 구매 내역, 예약 정보, 쿠폰/티켓 상태를 사이트 기준으로 정확히 확인해야 합니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>React customer web, summary endpoint, shared modal contract</dd>
+              <dt>제품 효과</dt><dd>프론트 화면과 백엔드 집계 기준의 정합성 유지</dd>
+            </dl>
+          </div>
+          <div class="feature">
+            <h3>운영 비용과 미디어 관리</h3>
+            <p>운영 비용은 기능 밖의 문제가 아니라 서비스 품질을 지속 가능하게 만드는 제품 요소입니다.</p>
+            <dl>
+              <dt>기술 기반</dt><dd>GCP Storage/CDN 점검, signed URL 구분, dry-run 기반 처리 스크립트</dd>
+              <dt>제품 효과</dt><dd>비용, 보안, 가시성을 함께 보는 운영 기준</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Architecture</p>
+          <div>
+            <h2>서비스 아키텍처</h2>
+            <p>중심은 Django API 계약입니다. 각 클라이언트는 사용 목적이 다르지만 같은 데이터 상태와 운영 규칙을 공유합니다.</p>
+          </div>
+        </div>
+        <div class="architecture" aria-label="Service architecture diagram">
+          <div class="arch-column">
+            <div class="arch-node"><b>Customer Web</b><span>React, TypeScript, Vite, TossPayments SDK</span></div>
+            <div class="arch-node"><b>CRM</b><span>React, server pagination, bulk operations, exports</span></div>
+            <div class="arch-node"><b>Expo POS</b><span>React Native, Expo Router, terminal/device context</span></div>
+          </div>
+          <div class="arch-node primary">
+            <b>Django / DRF API</b>
+            <span>Order, Reservation, Payment, Permission, Product, Site Scope</span>
+          </div>
+          <div class="arch-column">
+            <div class="arch-node"><b>PostgreSQL / PostGIS</b><span>Core transactional data and geo-enabled product/site data</span></div>
+            <div class="arch-node"><b>Payment Provider</b><span>Payment approval, cancel, manual refund support path</span></div>
+            <div class="arch-node"><b>GCP Operations</b><span>Cloud SQL, Storage, deployment scripts, billing/export checks</span></div>
+          </div>
+        </div>
+        <p class="flow-note">Customer, operator, and cashier experiences are separated at the UI layer but converge on the same backend contract and operational evidence.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Case Studies</p>
+          <div>
+            <h2>대표 프로젝트 딥다이브</h2>
+            <p>문제 정의, 계약 설계, 검증, 운영 반영까지 제품형 개발 역량이 드러나는 사례입니다.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 01</span>
+                <h3>예약 운영 플로우</h3>
+              </div>
+              <p>CRM, reservation product, calendar</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>문제</b><p>고객이 보는 예약 상품과 운영자가 처리하는 예약 목록/캘린더 기준이 어긋나면 현장 운영이 흔들림.</p></div>
+              <div class="case-step"><b>제약</b><p>상품 노출, 좌석/일자 재고, 예약 상태, 취소/입장 처리가 서로 다른 화면에서 발생함.</p></div>
+              <div class="case-step"><b>접근</b><p>예약 상품, 캘린더, 예약 목록을 같은 Django API 계약과 site scope 기준으로 연결.</p></div>
+              <div class="case-step"><b>효과</b><p>상품 관리에서 일별 운영, 개별 예약 처리까지 한 흐름으로 이어지는 CRM 구조.</p></div>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 02</span>
+                <h3>매장 설정과 고객 화면 연결</h3>
+              </div>
+              <p>Site settings, customer web, product detail</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>문제</b><p>운영자가 수정한 매장 정보와 고객이 보는 랜딩/예약 상세가 일관되게 반영되어야 함.</p></div>
+              <div class="case-step"><b>제약</b><p>브랜드 정보, 상품 설명, 날짜, 좌석, CTA가 운영자 화면과 고객 화면 사이에서 분리되어 보일 수 있음.</p></div>
+              <div class="case-step"><b>접근</b><p>사이트 설정, 상품 상세, 좌석 선택, 마이페이지 요약을 동일한 site-aware 데이터 흐름으로 연결.</p></div>
+              <div class="case-step"><b>효과</b><p>CRM 설정 변경이 고객 경험으로 이어지는 제품 구조.</p></div>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-label">
+              <div>
+                <span>Case 03</span>
+                <h3>Standalone POS 현장 흐름</h3>
+              </div>
+              <p>Expo POS, cashier workflow</p>
+            </div>
+            <div class="case-body">
+              <div class="case-step"><b>문제</b><p>현장 판매는 화면 전환보다 빠른 선택, 결제 잠금, 실패 후 복구가 중요함.</p></div>
+              <div class="case-step"><b>제약</b><p>단말 설정, 사이트 선택, 주문 상태, 결제 대기 상태가 사용 중간에 흔들리면 안 됨.</p></div>
+              <div class="case-step"><b>접근</b><p>로그인 시점 site context, device-local settings, cart/payment state machine으로 분리.</p></div>
+              <div class="case-step"><b>효과</b><p>태블릿/웹 모두에서 현장 조작 흐름이 단순해지고 상태 복구 가능성이 높아짐.</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Technical Stack</p>
+          <div>
+            <h2>기술 스택과 선택 이유</h2>
+            <p>스택은 제품 흐름, 운영 안정성, 검증 가능성을 기준으로 선택합니다.</p>
+          </div>
+        </div>
+        <div class="stack-layout">
+          <div class="stack-box">
+            <h3>Backend / API</h3>
+            <ul>
+              <li>Django 5, Django REST Framework, Simple JWT</li>
+              <li>PostgreSQL/PostGIS, Redis, Celery</li>
+              <li>drf-spectacular, drf-yasg 기반 API 문서화</li>
+              <li>Payment helper, permission gate, site-scoped business rules</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Frontend / CRM / Web</h3>
+            <ul>
+              <li>React 19, TypeScript, Vite, pnpm</li>
+              <li>TanStack Query, Zustand, React Router</li>
+              <li>Radix UI, Headless UI, Tailwind CSS, Bootstrap migration surface</li>
+              <li>Server pagination, modal contract, toast/dialog UX, export flows</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Mobile / POS</h3>
+            <ul>
+              <li>Expo 55, React Native 0.83, Expo Router</li>
+              <li>React Query, Secure Store, SVG/QR flows</li>
+              <li>Device-local settings, terminal identity, payment state locks</li>
+              <li>Android/Web shared cashier interaction model</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h3>Infra / Verification</h3>
+            <ul>
+              <li>GCP, Cloud SQL, Cloud Storage, deployment scripts</li>
+              <li>Targeted Django tests, Vitest, TypeScript checks</li>
+              <li>Billing export and resource state validation</li>
+              <li>Progress docs and task snapshots for operational continuity</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">UI / UX</p>
+          <div>
+            <h2>사용자별 UX 원칙</h2>
+            <p>고객, 운영자, 현장 판매자는 같은 제품을 보지만 속도와 오류 허용 범위가 다릅니다.</p>
+          </div>
+        </div>
+        <div class="ux-layout">
+          <div class="ux-card">
+            <h3>Customer Web</h3>
+            <ul class="ux-list">
+              <li>구매와 예약 흐름을 짧고 명확하게 유지</li>
+              <li>결제 전후 상태와 취소/환불 정보를 제품 언어로 표시</li>
+              <li>마이페이지에서 사이트 기준 요약과 구매 내역 정합성 유지</li>
+            </ul>
+          </div>
+          <div class="ux-card">
+            <h3>CRM</h3>
+            <ul class="ux-list">
+              <li>반복 업무를 빠르게 처리하는 고밀도 테이블과 bulk action</li>
+              <li>권한 실패, 결제 예외, 통계 기준을 운영자가 이해 가능한 상태로 표현</li>
+              <li>필터, export, 상태 변경을 업무 단위로 연결</li>
+            </ul>
+          </div>
+          <div class="ux-card">
+            <h3>POS</h3>
+            <ul class="ux-list">
+              <li>현장 터치 조작에 맞춘 큰 타깃과 빠른 상품 선택</li>
+              <li>결제 대기 중 이동/수정 잠금으로 상태 손상 방지</li>
+              <li>실패 주문 복구와 단말 설정을 업무 흐름 안에서 처리</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Working Style</p>
+          <div>
+            <h2>일하는 방식</h2>
+            <p>문제 재현, 계약 확인, 작은 검증, 문서 동기화를 개발의 일부로 둡니다.</p>
+          </div>
+        </div>
+        <div class="working">
+          <div class="quote">"실패 경로와 계약을 먼저 확인하고, 가장 작은 안전한 단위로 제품 품질을 높입니다."</div>
+          <ul>
+            <li>코드베이스와 기존 계약을 먼저 읽고 변경 범위를 좁힙니다.</li>
+            <li>백엔드, 고객 웹, CRM, POS가 공유하는 상태 의미를 함께 맞춥니다.</li>
+            <li>결제, 권한, 예약처럼 리스크가 큰 흐름은 실제 caller, endpoint, permission gate를 추적합니다.</li>
+            <li>테스트와 수동 검증은 변경 위험에 맞춰 targeted하게 수행합니다.</li>
+            <li>진행 상태와 후속 작업은 문서에 남겨 다음 작업자가 이어받을 수 있게 합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <strong>이기환</strong>
+          <p>Product-minded Full-stack Developer</p>
+        </div>
+        <div>
+          <p><a href="mailto:kifhan@gmail.com">kifhan@gmail.com</a></p>
+          <p><a href="https://github.com/kifhan">https://github.com/kifhan</a></p>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
